@@ -1,0 +1,62 @@
+Tables found: ['legislative_file', 'sqlite_sequence', 'an_dossier_link', 'senat_dossier_link', 'reconciliation_stats', 'actor', 'actor_mandat', 'organe', 'hatvp_representative', 'hatvp_activity', 'hatvp_period', 'hatvp_lobbying_detail', 'senator_lobbying_mention', 'legislative_lobbying_mention', 'hatvp_action_target', 'amendment', 'amendment_author', 'scrutin', 'vote_position', 'legislative_text', 'question_parlementaire']
+
+--- Schema for legislative_file ---
+CREATE TABLE legislative_file (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nor_code TEXT UNIQUE,
+            title TEXT NOT NULL,
+            normalized_title TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+
+--- Schema for amendment ---
+CREATE TABLE amendment (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source TEXT NOT NULL,
+            source_id TEXT,
+            numero TEXT,
+            legislative_file_id INTEGER,
+            texte_id TEXT,
+            article_reference TEXT,
+            alinea INTEGER,
+            date_depot DATE,
+            dispositif TEXT,
+            objet TEXT,
+            sort TEXT,
+            etat TEXT,
+            type_amendement TEXT,
+            collegial INTEGER,
+            FOREIGN KEY (legislative_file_id) REFERENCES legislative_file(id)
+        )
+
+--- Schema for amendment_author ---
+CREATE TABLE amendment_author (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            amendment_id INTEGER NOT NULL,
+            actor_uid TEXT,
+            nom TEXT,
+            prenom TEXT,
+            qualite TEXT,
+            groupe TEXT,
+            rang INTEGER,
+            est_premier_signataire INTEGER,
+            FOREIGN KEY (amendment_id) REFERENCES amendment(id),
+            FOREIGN KEY (actor_uid) REFERENCES actor(uid)
+        )
+
+--- Schema for question_parlementaire ---
+CREATE TABLE question_parlementaire (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source TEXT NOT NULL,
+            source_id TEXT,
+            numero TEXT,
+            actor_uid TEXT,
+            type_question TEXT,
+            ministere TEXT,
+            date_question DATE,
+            date_reponse DATE,
+            question_texte TEXT,
+            reponse_texte TEXT,
+            FOREIGN KEY (actor_uid) REFERENCES actor(uid)
+        )
